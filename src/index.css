@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-paper: #F9FAFB;
+  --color-surface: #FFFFFF;
+  --color-line: #E5E7EB;
+  --color-ink: #111827;
+  --color-body: #374151;
+  --color-mute: #6B7280;
+  --color-confirm: #10B981;
+  --color-missing: #EF4444;
+  --color-expired: #F97316;
+  --color-review: #F59E0B;
+  --color-info: #3B82F6;
+
+  --radius-card: 14px;
+  --radius-badge: 8px;
+  --radius-btn: 8px;
+
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessibility: visible, high-contrast focus state on every focusable element */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: #111827;
+  color: #ffffff;
+}
+
+/* Subtle entrance animation for stage transitions */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stage-enter {
+  animation: rise 0.28s ease-out both;
+}
